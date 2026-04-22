@@ -1,0 +1,55 @@
+
+module mux_demux_tb;
+
+reg A, B, sel_mux;
+reg D, sel_demux;
+
+wire Y;
+wire Y0, Y1;
+
+// Instantiate MUX
+mux2to1 mux_inst (
+    .A(A),
+    .B(B),
+    .sel(sel_mux),
+    .Y(Y)
+);
+
+// Instantiate DEMUX
+demux1to2 demux_inst (
+    .D(D),
+    .sel(sel_demux),
+    .Y0(Y0),
+    .Y1(Y1)
+);
+
+// 🔹 Display outputs
+initial begin
+    $display("TIME | A B sel_mux | Y || D sel_demux | Y0 Y1");
+end
+
+always #5 begin
+    $display("%0t | %b %b %b | %b || %b %b | %b %b",
+              $time, A, B, sel_mux, Y, D, sel_demux, Y0, Y1);
+end
+
+initial begin
+    // 🔷 MUX Testing
+    A = 0; B = 1; sel_mux = 0;
+    D = 0; sel_demux = 0;
+    #10;
+
+    A = 0; B = 1; sel_mux = 1;
+    #10;
+
+    // 🔷 DEMUX Testing
+    D = 1; sel_demux = 0;
+    #10;
+
+    D = 1; sel_demux = 1;
+    #10;
+
+    $finish;
+end
+
+endmodule
